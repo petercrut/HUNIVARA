@@ -1,0 +1,55 @@
+services:
+  app:
+    build: .
+    image: kostantinopel/app:local
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8080
+      APP_KEY: ${APP_KEY:-}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_DATABASE: kostantinopel
+      DB_USERNAME: kostantinopel
+      DB_PASSWORD: kostantinopel-secret
+      SESSION_DRIVER: database
+      SESSION_SECURE_COOKIE: "false"
+      CACHE_STORE: database
+      QUEUE_CONNECTION: database
+      FILESYSTEM_DISK: local
+      LOG_LEVEL: debug
+      # Demo lokal: reset DB + seed data demo setiap kali container baru dibuat
+      RUN_SEED: "true"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/up"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  mysql:
+    image: mysql:8.4.13.1
+    environment:
+      MYSQL_DATABASE: kostantinopel
+      MYSQL_USER: kostantinopel
+      MYSQL_PASSWORD: kostantinopel-secret
+      MYSQL_ROOT_PASSWORD: root-secret-lokal-saja
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot-secret-lokal-saja"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 30s
+    # Catatan: kredensial di sini untuk lokal/demo saja.
+    # Staging/production: isi via environment variables di UI Dokploy.
+
+volumes:
+  mysql-data:

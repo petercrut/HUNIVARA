@@ -1,0 +1,24 @@
+# VCS & meta
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Arsip & tooling Windows (253 MB -> ~30 MB context)
+legacy
+.tools
+
+# Artefak lokal
+vendor
+node_modules
+database/database.sqlite
+storage/logs/*.log
+
+# Docker & Dokploy sendiri
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Dokumen
+*.md
