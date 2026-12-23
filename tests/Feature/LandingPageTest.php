@@ -11,12 +11,14 @@ class LandingPageTest extends TestCase
 
     protected $seed = true;
 
-    public function test_landing_page_renders_with_demo_content(): void
+    public function test_landing_page_matches_the_legacy_page_structure(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Kostantinopel')
-            ->assertSee('Kamar Tersedia')
+            ->assertSee('HUNIVARA')
+            ->assertSee('Mulai Gratis Sekarang')
+            ->assertSee('Pilih paket yang sesuai kebutuhan')
+            ->assertDontSee('Kamar Tersedia')
             ->assertSee('Sistem Manajemen Co-Living', false);
     }
 
@@ -25,7 +27,22 @@ class LandingPageTest extends TestCase
         $this->get('/docs')
             ->assertOk()
             ->assertSee('swagger-ui', false)
-            ->assertSee('Dokumentasi API Kostantinopel');
+            ->assertSee('Dokumentasi API HUNIVARA');
+    }
+
+    public function test_login_and_registration_pages_follow_the_legacy_auth_layout(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Masuk ke Akun Anda')
+            ->assertSee('email@domain.com')
+            ->assertSee('class="auth-back"', false);
+
+        $this->get('/register')
+            ->assertOk()
+            ->assertSee('Buat Akun Gratis')
+            ->assertSee('Daftar Sebagai')
+            ->assertSee('Masuk di sini');
     }
 
     public function test_openapi_spec_is_served(): void

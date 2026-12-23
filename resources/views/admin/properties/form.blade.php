@@ -23,7 +23,7 @@
 
                 <label class="form-field">
                     <span class="form-label">Nama properti *</span>
-                    <input type="text" name="name" value="{{ old('name', $property->name) }}" required maxlength="150" placeholder="Contoh: Kostantinopel Kost Putri">
+                    <input type="text" name="name" value="{{ old('name', $property->name) }}" required maxlength="150" placeholder="Contoh: HUNIVARA Kost Putri">
                     @error('name')<span class="field-error">{{ $message }}</span>@enderror
                 </label>
 

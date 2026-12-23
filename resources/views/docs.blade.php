@@ -14,7 +14,7 @@
             <span class="brand-logo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 11.5 12 6.5l5.5 5"/><path d="M8.5 10.5V18h7v-7.5"/></svg>
             </span>
-            Kostantinopel
+            HUNIVARA
         </a>
 
         <nav class="docs-nav" aria-label="Navigasi dokumentasi">
@@ -41,7 +41,7 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
                 OpenAPI 3.0.3
             </span>
-            <h1>Dokumentasi API Kostantinopel</h1>
+            <h1>Dokumentasi API HUNIVARA</h1>
             <p class="lead">
                 Kontrak REST API untuk sistem manajemen co-living — kost, kontrakan, apartemen, dan hotel.
                 Mencakup autentikasi, properti, kamar, penyewa, booking, tagihan, laporan, pengumuman,
@@ -132,7 +132,7 @@
     </main>
 
     <footer class="docs-footer">
-        <div>© {{ now()->year }} Kostantinopel · Spesifikasi API v1.0.0</div>
+        <div>© {{ now()->year }} HUNIVARA · Spesifikasi API v1.0.0</div>
         <div class="links">
             <a href="{{ route('home') }}">Beranda</a>
             <a href="{{ route('login') }}">Masuk</a>
