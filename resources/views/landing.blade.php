@@ -1,22 +1,26 @@
 @extends('layouts.guest')
 
-@section('title', 'Sistem Manajemen Co-Living')
+@section('title', 'HUNIVARA')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/landing.css') }}">
+@endpush
 
 @section('content')
-    @php($rupiah = $formatted)
+    <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Progress halaman" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 
     <nav class="nav-bar" id="nav-bar">
         <a class="brand" href="{{ route('home') }}">
             <span class="brand-logo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 11.5 12 6.5l5.5 5"/><path d="M8.5 10.5V18h7v-7.5"/></svg>
             </span>
-            Kostantinopel
+            HUNIVARA
         </a>
-        <div class="nav-links">
+        <div class="nav-links" id="nav-links">
             <a href="#fitur">Fitur</a>
-            <a href="#kamar">Kamar</a>
-            <a href="#tipe">Tipe Properti</a>
+            <a href="#tipe">Properti</a>
             <a href="#cara-kerja">Cara Kerja</a>
+            <a href="#paket">Paket</a>
         </div>
         <div class="nav-actions">
             @include('partials.theme-switch')
@@ -26,23 +30,28 @@
                 <a class="btn btn-ghost" href="{{ route('login') }}">Masuk</a>
                 <a class="btn btn-primary" href="{{ route('register') }}">Coba Gratis</a>
             @endauth
-            <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
         </div>
     </nav>
 
     <header class="hero" id="top">
+        <div class="hero-ornaments" aria-hidden="true">
+            <span class="hero-orbit hero-orbit--left"></span>
+            <span class="hero-orbit hero-orbit--right"></span>
+            <span class="hero-spark hero-spark--one">✦</span>
+            <span class="hero-spark hero-spark--two">✧</span>
+        </div>
         <div class="hero-inner">
-            <span class="hero-badge">🏠 Solusi co-living modern untuk pemilik properti</span>
+            <span class="hero-badge">Solusi co-living modern untuk pemilik properti</span>
             <h1>Kelola <span class="grad">Kost, Kontrakan, Apartemen &amp; Hotel</span> dalam Satu Platform</h1>
-            <p>Kostantinopel membantu Anda mengelola properti, kamar, penyewa, booking, dan pembayaran secara terpusat — rapi, realtime, dan mudah digunakan dari mana saja.</p>
+            <p>HUNIVARA membantu Anda mengelola properti, kamar, penyewa, booking, dan pembayaran secara terpusat — realtime, rapi, dan mudah digunakan dari mana saja.</p>
             <div class="hero-cta">
-                <a class="btn btn-primary" href="{{ route('register') }}">Mulai Sekarang — Gratis</a>
-                <a class="btn btn-ghost-light" href="{{ route('login') }}">Masuk ke Panel</a>
+                <a class="btn btn-primary" href="{{ route('register') }}">Mulai Gratis Sekarang</a>
             </div>
             <div class="hero-stats">
-                <div class="hero-stat"><strong>{{ $stats['properties'] }}</strong><span>Properti Terdaftar</span></div>
-                <div class="hero-stat"><strong>{{ $stats['rooms'] }}</strong><span>Kamar Dikelola</span></div>
-                <div class="hero-stat"><strong>{{ $stats['tenants'] }}</strong><span>Penyewa Aktif</span></div>
+                <div class="hero-stat"><strong data-count="2500" data-suffix="+">2.500+</strong><span>Unit Terkelola</span></div>
+                <div class="hero-stat"><strong data-count="120" data-suffix="+">120+</strong><span>Properti Aktif</span></div>
+                <div class="hero-stat"><strong data-count="98" data-suffix="%">98%</strong><span>Kepuasan Pengelola</span></div>
             </div>
         </div>
     </header>
@@ -84,62 +93,13 @@
                     <div class="feature-card">
                         <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="0.5"/><rect x="12" y="8" width="3" height="10" rx="0.5"/><rect x="17" y="5" width="3" height="13" rx="0.5"/></svg></span>
                         <h3>Laporan &amp; Analitik</h3>
-                        <p>Pantau okupansi, pendapatan bulanan, dan tagihan tertunda. Ekspor laporan kapan saja.</p>
+                        <p>Pantau okupansi, pendapatan bulanan, dan tagihan tertunda. Ekspor laporan ke CSV kapan saja.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section section-alt" id="kamar">
-            <div class="container">
-                <div class="section-head">
-                    <span class="eyebrow">Kamar Tersedia</span>
-                    <h2>Unit pilihan dari properti kami</h2>
-                    <p>Harga transparan untuk sewa harian maupun bulanan. Hubungi pengelola untuk ketersediaan terbaru.</p>
-                </div>
-
-                <div class="room-grid">
-                    @forelse ($rooms as $room)
-                        <article class="room-card">
-                            <div class="room-card-head">
-                                <div>
-                                    <h3>{{ $room->number }}</h3>
-                                    <span>{{ $room->property?->name ?? '-' }} · {{ $room->type }}</span>
-                                </div>
-                                <span class="badge badge-indigo">{{ $room->capacity }} orang</span>
-                            </div>
-
-                            @php($facilities = array_slice($room->facilities ?? [], 0, 3))
-                            @if (count($facilities))
-                                <div class="facility-chips">
-                                    @foreach ($facilities as $facility)
-                                        <span class="facility-chip">{{ $facility }}</span>
-                                    @endforeach
-                                </div>
-                            @endif
-
-                            <div class="room-price">
-                                <strong>{{ $rupiah($room->price_monthly) }}</strong>
-                                <span>/ bulan</span>
-                            </div>
-                            <div class="text-muted-sm">{{ $rupiah($room->price_daily) }} per malam</div>
-
-                            <a class="btn btn-ghost btn-block mt-8" href="{{ route('login') }}">Tanya Ketersediaan</a>
-                        </article>
-                    @empty
-                        <div class="card">
-                            <div class="empty-state">
-                                <div class="empty-icon">🚪</div>
-                                <p>Belum ada kamar terdaftar</p>
-                                <small>Data kamar akan tampil di sini setelah ditambahkan pengelola.</small>
-                            </div>
-                        </div>
-                    @endforelse
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="tipe">
+        <section class="section section-alt" id="tipe">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Satu Platform, Semua Tipe</span>
@@ -151,7 +111,7 @@
                         <span class="type-emoji">🛏️</span>
                         <h3>Kost</h3>
                         <p>Sewa bulanan untuk penghuni tetap dengan pengelolaan kamar harian.</p>
-                        <ul><li>Status kamar otomatis</li><li>Tagihan bulanan</li><li>Data penghuni &amp; KTP</li></ul>
+                        <ul><li>Status kamar otomatis</li><li>Tagihan bulanan berulang</li><li>Data penghuni &amp; KTP</li></ul>
                     </div>
                     <div class="type-card">
                         <span class="type-emoji">🏢</span>
@@ -169,13 +129,13 @@
                         <span class="type-emoji">🏨</span>
                         <h3>Hotel</h3>
                         <p>Reservasi harian dengan alur check-in dan check-out lengkap.</p>
-                        <ul><li>Booking &amp; ketersediaan</li><li>Check-in / check-out</li><li>Invoice per inap</li></ul>
+                        <ul><li>Booking &amp; kalender ketersediaan</li><li>Check-in / check-out</li><li>Invoice per inap</li></ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="section section-alt" id="cara-kerja">
+        <section class="section" id="cara-kerja">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Cara Kerja</span>
@@ -200,37 +160,6 @@
                 </div>
             </div>
         </section>
-
-        @if ($announcements->isNotEmpty())
-            <section class="section">
-                <div class="container">
-                    <div class="section-head">
-                        <span class="eyebrow">Informasi Terbaru</span>
-                        <h2>Pengumuman dari pengelola</h2>
-                    </div>
-                    <div class="grid-2">
-                        @foreach ($announcements as $announcement)
-                            <article class="announcement-item {{ $announcement->pinned ? 'is-pinned' : '' }}">
-                                <div class="request-head">
-                                    <div>
-                                        <h3>
-                                            @if ($announcement->pinned)<span class="pin-flag">📌</span>@endif
-                                            {{ $announcement->title }}
-                                        </h3>
-                                        <div class="announcement-meta">
-                                            <span>{{ $announcement->property?->name ?? 'Semua properti' }}</span>
-                                            <span>·</span>
-                                            <span>{{ \App\Support\Format::dateLong($announcement->created_at) }}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="announcement-body">{{ \Illuminate\Support\Str::limit($announcement->body, 180) }}</p>
-                            </article>
-                        @endforeach
-                    </div>
-                </div>
-            </section>
-        @endif
 
         <section class="section section-alt" id="paket">
             <div class="container">
@@ -261,7 +190,7 @@
                             <li>5 properti · kamar tanpa batas</li>
                             <li>Booking &amp; check-in/out</li>
                             <li>Tagihan otomatis &amp; pengingat</li>
-                            <li>Laporan &amp; analitik</li>
+                            <li>Laporan &amp; ekspor CSV</li>
                             <li>Dukungan prioritas</li>
                         </ul>
                         <a class="btn btn-primary btn-block" href="{{ route('register') }}">Pilih Professional</a>
@@ -293,14 +222,93 @@
     </main>
 
     <footer class="footer">
-        <div>© {{ now()->year }} Kostantinopel · Sistem Manajemen Co-Living</div>
+        <div>© {{ now()->year }} HUNIVARA · Sistem Manajemen Co-Living</div>
         <div class="footer-links">
             <a href="#fitur">Fitur</a>
             <a href="#paket">Paket</a>
-            <a href="{{ route('client') }}">API Client</a>
             <a href="{{ route('docs') }}">Dokumentasi API</a>
             <a href="{{ route('login') }}">Masuk</a>
             <a href="{{ route('register') }}">Daftar</a>
         </div>
     </footer>
+
+    @push('scripts')
+        <script>
+            (function () {
+                var progress = document.getElementById('scroll-progress');
+                var progressFrame = 0;
+
+                function updateProgress() {
+                    progressFrame = 0;
+                    var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                    var value = scrollable > 0 ? Math.min(100, Math.round(window.scrollY / scrollable * 100)) : 100;
+                    progress.style.transform = 'scaleX(' + value / 100 + ')';
+                    progress.setAttribute('aria-valuenow', String(value));
+                }
+
+                window.addEventListener('scroll', function () {
+                    if (!progressFrame) progressFrame = window.requestAnimationFrame(updateProgress);
+                }, { passive: true });
+                window.addEventListener('resize', updateProgress);
+                updateProgress();
+
+                var navBar = document.getElementById('nav-bar');
+                var toggle = document.getElementById('nav-toggle');
+                toggle.addEventListener('click', function () {
+                    var expanded = navBar.classList.contains('menu-open');
+                    toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+                    toggle.setAttribute('aria-label', expanded ? 'Tutup menu' : 'Buka menu');
+                });
+                document.querySelectorAll('.nav-links a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        navBar.classList.remove('menu-open');
+                        toggle.setAttribute('aria-expanded', 'false');
+                        toggle.setAttribute('aria-label', 'Buka menu');
+                    });
+                });
+
+                var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!('IntersectionObserver' in window) || reducedMotion) return;
+
+                var revealItems = document.querySelectorAll('.section-head, .feature-card, .type-card, .step, .price-card, .cta-inner');
+                var revealObserver = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    });
+                }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+                revealItems.forEach(function (item) {
+                    item.classList.add('scroll-reveal');
+                    revealObserver.observe(item);
+                });
+
+                var countObserver = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        var counter = entry.target;
+                        var target = Number(counter.getAttribute('data-count'));
+                        var suffix = counter.getAttribute('data-suffix') || '';
+                        var startedAt = null;
+
+                        function animateCount(timestamp) {
+                            if (startedAt === null) startedAt = timestamp;
+                            var progress = Math.min((timestamp - startedAt) / 1100, 1);
+                            var eased = 1 - Math.pow(1 - progress, 3);
+                            counter.textContent = Math.round(target * eased).toLocaleString('id-ID') + suffix;
+                            if (progress < 1) window.requestAnimationFrame(animateCount);
+                        }
+
+                        window.requestAnimationFrame(animateCount);
+                        observer.unobserve(counter);
+                    });
+                }, { threshold: 0.7 });
+
+                document.querySelectorAll('[data-count]').forEach(function (counter) {
+                    countObserver.observe(counter);
+                });
+            })();
+        </script>
+    @endpush
 @endsection

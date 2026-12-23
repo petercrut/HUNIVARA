@@ -38,7 +38,8 @@
       <a href="#fitur">Fitur</a>
       <a href="#tipe">Properti</a>
       <a href="#cara-kerja">Cara Kerja</a>
-      <a href="#paket">Paket</a>
+      <a href="#simulasi">Simulasi</a>
+      <a href="contact.html">Kontak</a>
     </div>
     <div class="nav-actions">
       <button class="theme-switch" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Mode gelap" title="Ubah mode terang/gelap">
@@ -67,6 +68,7 @@
         <div class="hero-cta">
           <a class="btn btn-primary" href="register.html">Mulai Gratis Sekarang</a>
           <a class="btn btn-ghost" href="#fitur">Jelajahi Fitur</a>
+          <a class="btn btn-ghost" href="#simulasi">Coba simulasi</a>
         </div>
         <div class="hero-stats">
           <div class="hero-stat"><strong>2.500+</strong><span>Unit Terkelola</span></div>
@@ -195,6 +197,63 @@
       </div>
     </section>
 
+    <!-- ============ SIMULASI OKUPANSI ============ -->
+    <section class="section simulation-section" id="simulasi">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Coba langsung</span>
+          <h2>Seperti apa potensi okupansi properti Anda?</h2>
+          <p>Atur jumlah unit, unit terisi, dan tarif rata-rata. Hasilnya diperbarui langsung sebagai simulasi.</p>
+        </div>
+        <div class="simulation-panel">
+          <div class="simulation-controls">
+            <div class="simulation-panel-heading">
+              <span class="simulation-kicker">Kalkulator sederhana</span>
+              <h3>Sesuaikan skenario</h3>
+            </div>
+            <label class="simulation-control" for="sim-units">
+              <span>Jumlah unit <output id="sim-units-output" for="sim-units">50 unit</output></span>
+              <input id="sim-units" type="range" min="5" max="120" step="1" value="50">
+              <small>Jumlah kamar atau unit yang dikelola.</small>
+            </label>
+            <label class="simulation-control" for="sim-occupied">
+              <span>Unit terisi <output id="sim-occupied-output" for="sim-occupied">38 unit</output></span>
+              <input id="sim-occupied" type="range" min="0" max="50" step="1" value="38">
+              <small>Geser untuk melihat perubahan okupansi.</small>
+            </label>
+            <label class="simulation-control" for="sim-rent">
+              <span>Tarif bulanan rata-rata <output id="sim-rent-output" for="sim-rent">Rp1.500.000</output></span>
+              <input id="sim-rent" type="range" min="300000" max="5000000" step="100000" value="1500000">
+              <small>Estimasi tarif per unit, bukan penawaran harga.</small>
+            </label>
+            <p class="simulation-disclaimer">Simulasi ilustratif. Hasil sebenarnya bergantung pada tarif, biaya, dan kondisi properti.</p>
+          </div>
+          <div class="simulation-results">
+            <div class="simulation-result-top">
+              <span class="simulation-kicker">Ringkasan simulasi</span>
+              <span class="simulation-live"><i></i> LANGSUNG</span>
+            </div>
+            <div class="simulation-gauge-wrap">
+              <div class="simulation-gauge" id="sim-gauge" role="meter" aria-label="Persentase okupansi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76" aria-valuetext="76 persen">
+                <div class="simulation-gauge-center">
+                  <strong id="sim-occupancy">76%</strong>
+                  <span>okupansi</span>
+                </div>
+              </div>
+              <div class="simulation-key"><i></i> Terisi <span id="sim-filled">38 unit</span></div>
+              <div class="simulation-key"><i></i> Tersedia <span id="sim-empty">12 unit</span></div>
+            </div>
+            <div class="simulation-income">
+              <span>Estimasi pemasukan kotor / bulan</span>
+              <strong id="sim-income" aria-live="polite">Rp57.000.000</strong>
+              <small>Belum termasuk biaya operasional dan pajak.</small>
+            </div>
+            <a class="simulation-next-link" href="register.html">Kelola properti Anda <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CARA KERJA ============ -->
     <section class="section" id="cara-kerja">
       <div class="container">
@@ -218,6 +277,32 @@
             <h3>Pantau Pendapatan</h3>
             <p>Lihat okupansi, tagihan, dan pendapatan terkumpul realtime dalam satu dasbor.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-alt question-section" id="pertanyaan">
+      <div class="container question-layout">
+        <div class="question-intro">
+          <span class="eyebrow">Pertanyaan umum</span>
+          <h2>Hal yang ingin Anda ketahui</h2>
+          <p>Jawaban singkat untuk membantu Anda memulai pengelolaan properti dengan lebih percaya diri.</p>
+          <a class="question-contact-link" href="contact.html">Masih ada pertanyaan? Hubungi kami <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="question-list">
+          <details>
+            <summary>Properti apa saja yang bisa dikelola?</summary>
+            <p>HUNIVARA dirancang untuk kost, kontrakan, apartemen, dan hotel. Anda dapat mengatur unit, penghuni, reservasi, pembayaran, dan laporan dalam satu tempat.</p>
+          </details>
+          <details>
+            <summary>Apakah simulasi okupansi menyimpan data saya?</summary>
+            <p>Tidak. Kalkulator di halaman ini hanya memperbarui angka di browser dan tidak menyimpan atau mengirim data.</p>
+          </details>
+          <details>
+            <summary>Bagaimana cara mencoba dashboard?</summary>
+            <p>Buat akun melalui tombol “Mulai Gratis”. Anda juga dapat menghubungi tim kami untuk membahas alur yang sesuai dengan properti Anda.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -279,7 +364,10 @@
       <div class="cta-inner container">
         <h2>Siap merapikan pengelolaan properti Anda?</h2>
         <p>Satukan pengelolaan properti dan ciptakan pengalaman tinggal yang lebih nyaman.</p>
-        <a class="btn btn-primary" href="register.html">Buat Akun Gratis</a>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="register.html">Buat Akun Gratis</a>
+          <a class="btn btn-ghost" href="contact.html">Hubungi kami</a>
+        </div>
       </div>
     </section>
   </main>
@@ -289,8 +377,9 @@
     <div>© <span id="year"></span> HUNIVARA · Sistem Manajemen Co-Living</div>
     <div class="footer-links">
       <a href="#fitur">Fitur</a>
-      <a href="#paket">Paket</a>
+      <a href="#simulasi">Simulasi</a>
       <a href="docs.html">Dokumentasi API</a>
+      <a href="contact.html">Kontak</a>
       <a href="login.html">Masuk</a>
       <a href="register.html">Daftar</a>
     </div>
@@ -311,11 +400,54 @@
       var toggle = document.getElementById('nav-toggle');
       var navBarBox = document.getElementById('nav-bar');
       toggle.addEventListener('click', function () {
-        navBarBox.classList.toggle('menu-open');
+        var open = navBarBox.classList.toggle('menu-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
       });
       U.qsa('.nav-links a').forEach(function (a) {
-        a.addEventListener('click', function () { navBarBox.classList.remove('menu-open'); });
+        a.addEventListener('click', function () {
+          navBarBox.classList.remove('menu-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Buka menu');
+        });
       });
+
+      var unitsInput = document.getElementById('sim-units');
+      var occupiedInput = document.getElementById('sim-occupied');
+      var rentInput = document.getElementById('sim-rent');
+      var money = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      });
+
+      function updateSimulation() {
+        var units = Number(unitsInput.value);
+        occupiedInput.max = String(units);
+        if (Number(occupiedInput.value) > units) occupiedInput.value = String(units);
+
+        var occupied = Number(occupiedInput.value);
+        var available = units - occupied;
+        var occupancy = Math.round((occupied / units) * 100);
+        var rent = Number(rentInput.value);
+        var gauge = document.getElementById('sim-gauge');
+
+        document.getElementById('sim-units-output').textContent = units + ' unit';
+        document.getElementById('sim-occupied-output').textContent = occupied + ' unit';
+        document.getElementById('sim-rent-output').textContent = money.format(rent);
+        document.getElementById('sim-filled').textContent = occupied + ' unit';
+        document.getElementById('sim-empty').textContent = available + ' unit';
+        document.getElementById('sim-occupancy').textContent = occupancy + '%';
+        document.getElementById('sim-income').textContent = money.format(occupied * rent);
+        gauge.style.setProperty('--sim-occupancy', occupancy + '%');
+        gauge.setAttribute('aria-valuenow', String(occupancy));
+        gauge.setAttribute('aria-valuetext', occupancy + ' persen, ' + occupied + ' dari ' + units + ' unit terisi');
+      }
+
+      [unitsInput, occupiedInput, rentInput].forEach(function (input) {
+        input.addEventListener('input', updateSimulation);
+      });
+      updateSimulation();
     })();
   </script>
 

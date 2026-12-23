@@ -1,0 +1,92 @@
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 101;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--info));
+  box-shadow: 0 0 12px rgba(105, 108, 255, .45);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.hero-ornaments {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 74px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(105, 108, 255, .22);
+  border-radius: 50%;
+  animation: ornament-float 7s ease-in-out infinite;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hero-orbit::before {
+  inset: 10px;
+  border: 1px dashed rgba(105, 108, 255, .3);
+}
+
+.hero-orbit::after {
+  width: 9px;
+  height: 9px;
+  top: 5px;
+  right: 7px;
+  background: var(--primary-light);
+  box-shadow: 0 0 14px rgba(105, 108, 255, .55);
+}
+
+.hero-orbit--left { top: 31%; left: 10%; }
+.hero-orbit--right { width: 54px; right: 11%; bottom: 23%; animation-delay: -3.5s; }
+
+.hero-spark {
+  position: absolute;
+  color: var(--primary);
+  font-size: 24px;
+  animation: ornament-twinkle 3s ease-in-out infinite;
+}
+
+.hero-spark--one { top: 25%; right: 25%; }
+.hero-spark--two { bottom: 25%; left: 24%; font-size: 18px; animation-delay: -1.5s; }
+
+@keyframes ornament-float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-12px) rotate(12deg); }
+}
+
+@keyframes ornament-twinkle {
+  0%, 100% { opacity: .45; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 20px;
+  transition: opacity .65s ease, translate .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+.scroll-reveal.is-visible { opacity: 1; translate: 0 0; }
+
+@media (max-width: 720px) {
+  .hero-orbit--left { left: -32px; }
+  .hero-orbit--right { right: -24px; }
+  .hero-spark--one { right: 12%; }
+  .hero-spark--two { left: 12%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit,
+  .hero-spark { animation: none; }
+  .scroll-reveal { opacity: 1; translate: none; transition: none; }
+}

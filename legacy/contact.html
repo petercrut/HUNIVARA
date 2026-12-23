@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem('kol-theme');
+        if (m !== 'dark' && m !== 'light') {
+          m = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', m);
+        document.documentElement.style.colorScheme = m;
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <title>Hubungi Kami | HUNIVARA</title>
+  <meta name="description" content="Hubungi tim HUNIVARA untuk pertanyaan seputar pengelolaan properti dan co-living.">
+  <link rel="icon" href="assets/images/logo-dark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="landing contact-page">
+  <nav class="nav-bar" id="nav-bar">
+    <a class="brand" href="index.html">
+      <img src="assets/images/logo-light.png" alt="" class="icon logo-light">
+      <img src="assets/images/logo-dark.png" alt="" class="icon logo-dark">
+      HUNIVARA
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html#fitur">Fitur</a>
+      <a href="index.html#tipe">Properti</a>
+      <a href="index.html#cara-kerja">Cara Kerja</a>
+      <a href="index.html#simulasi">Simulasi</a>
+      <a href="contact.html" aria-current="page">Kontak</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-switch" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Mode gelap" title="Ubah mode terang/gelap">
+        <span class="ts-track">
+          <svg class="ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <span class="ts-knob"></span>
+        </span>
+      </button>
+      <a class="btn btn-ghost" href="login.html">Masuk</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <header class="contact-hero">
+    <div class="contact-hero-layout container">
+      <div class="contact-hero-copy">
+        <span class="contact-eyebrow">Kami siap membantu</span>
+        <h1>Mari wujudkan pengalaman <span>co-living</span> yang lebih baik.</h1>
+        <p>Punya pertanyaan tentang mengelola kost, apartemen, atau properti lainnya? Ceritakan kebutuhan Anda—tim HUNIVARA siap membantu menemukan langkah yang tepat.</p>
+        <a class="btn btn-primary" href="#contact-form">Kirim pesan <span aria-hidden="true">↗</span></a>
+        <div class="contact-response-note">
+          <span class="contact-status-dot" aria-hidden="true"></span>
+          <span>Formulir akan menyiapkan draf email di perangkat Anda.</span>
+        </div>
+      </div>
+      <div class="contact-hero-art" aria-hidden="true">
+        <div class="contact-art-orbit"></div>
+        <div class="contact-art-card">
+          <span class="contact-art-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="m6 22 18-15 18 15v19H29V29h-10v12H6V22Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 22 24 5l21 17" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 10V5h5v9" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="contact-art-label">Ruang untuk bertumbuh</span>
+          <strong>Kelola hunian, bangun komunitas.</strong>
+          <div class="contact-art-people"><i>H</i><i>U</i><i>♥</i><span>Kolaborasi dimulai dari sini</span></div>
+        </div>
+        <div class="contact-art-float contact-float-pin">
+          <span class="contact-pin-mark" aria-hidden="true">⌖</span>
+          <span><strong>Bandung</strong><small>Lokasi demo</small></span>
+        </div>
+        <div class="contact-art-float contact-float-chat">
+          <span class="contact-chat-mark" aria-hidden="true">✦</span>
+          <span><strong>Ide Anda penting</strong><small>Yuk, mulai percakapan</small></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head contact-section-head">
+          <span class="eyebrow">Terhubung dengan kami</span>
+          <h2 id="contact-heading">Satu pesan untuk memulai</h2>
+          <p>Pilih cara yang paling nyaman, atau kirim detail kebutuhan Anda melalui formulir.</p>
+        </div>
+
+        <div class="contact-layout">
+          <aside class="contact-sidebar" aria-label="Informasi kontak">
+            <div class="contact-info-card">
+              <span class="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <div><span class="contact-info-label">Email</span><a href="mailto:hello@example.com">hello@example.com</a><small>Email contoh — ganti sebelum publikasi.</small></div>
+            </div>
+            <div class="contact-info-card">
+              <span class="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z"/></svg>
+              </span>
+              <div><span class="contact-info-label">Telepon / WhatsApp</span><span class="contact-info-value">+62 812-0000-0000</span><small>Nomor contoh — belum terhubung.</small></div>
+            </div>
+            <div class="contact-info-card">
+              <span class="contact-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div><span class="contact-info-label">Lokasi</span><span class="contact-info-value">Bandung, Jawa Barat</span><small>Area kota contoh, bukan alamat kantor.</small></div>
+            </div>
+            <div class="contact-tip">
+              <span aria-hidden="true">✦</span>
+              <p>Data kontak dan lokasi di halaman ini masih berupa placeholder. Perbarui sebelum situs dipublikasikan.</p>
+            </div>
+          </aside>
+
+          <div class="contact-form-card">
+            <div class="contact-form-heading">
+              <span class="contact-form-kicker">Ceritakan kebutuhan Anda</span>
+              <h3>Kirim pesan kepada tim kami</h3>
+              <p>Isi formulir berikut. Kami akan menyiapkan draf email untuk Anda periksa dan kirim.</p>
+            </div>
+            <form id="contact-form" class="contact-form">
+              <div class="form-row">
+                <label class="form-field">
+                  <span class="form-label">Nama lengkap</span>
+                  <input type="text" name="name" autocomplete="name" placeholder="Nama Anda" required maxlength="100">
+                </label>
+                <label class="form-field">
+                  <span class="form-label">Email Anda</span>
+                  <input type="email" name="email" autocomplete="email" placeholder="nama@email.com" required maxlength="254">
+                </label>
+              </div>
+              <label class="form-field">
+                <span class="form-label">Topik yang ingin dibahas</span>
+                <select name="topic" required>
+                  <option value="" selected disabled>Pilih topik</option>
+                  <option value="Demo produk">Demo produk</option>
+                  <option value="Pengelolaan properti">Pengelolaan properti</option>
+                  <option value="Kemitraan">Kemitraan</option>
+                  <option value="Dukungan teknis">Dukungan teknis</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </label>
+              <label class="form-field">
+                <span class="form-label">Pesan</span>
+                <textarea id="contact-message" name="message" rows="5" placeholder="Ceritakan sedikit tentang kebutuhan Anda..." required minlength="10" maxlength="1200"></textarea>
+                <span class="form-hint contact-message-count"><span id="message-count">0</span>/1200 karakter</span>
+              </label>
+              <button type="submit" class="btn btn-primary contact-submit">Siapkan draf email <span aria-hidden="true">↗</span></button>
+              <p class="contact-form-status" id="form-status" role="status" aria-live="polite"></p>
+              <a class="btn btn-ghost contact-draft-link" id="draft-link" href="#" hidden>Buka draf di aplikasi email</a>
+              <p class="contact-form-disclaimer">Form ini tidak mengirim atau menyimpan data ke server. Pastikan alamat email tujuan placeholder diganti sebelum digunakan.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-map-section" aria-labelledby="map-heading">
+      <div class="container contact-map-layout">
+        <div class="contact-map-copy">
+          <span class="contact-eyebrow">Temukan kami</span>
+          <h2 id="map-heading">Berawal dari Bandung</h2>
+          <p>Peta menggunakan titik pusat kota sebagai geotag demonstrasi (<strong>-6.909731, 107.622331</strong>), bukan lokasi kantor.</p>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=-6.909731%2C107.622331" target="_blank" rel="noopener noreferrer">
+            Buka di Google Maps <span aria-hidden="true">↗</span>
+          </a>
+          <span class="contact-map-caption">Geotag kota contoh · ganti dengan alamat dan koordinat kantor resmi.</span>
+        </div>
+        <div class="contact-map-frame">
+          <iframe
+            src="https://maps.google.com/maps?q=-6.909731%2C107.622331&amp;z=12&amp;output=embed"
+            title="Peta Google Maps koordinat demonstrasi di Bandung"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+          <div class="contact-map-pin" aria-hidden="true"><span>⌖</span></div>
+          <div class="contact-map-label"><span class="contact-status-dot" aria-hidden="true"></span> Bandung · lokasi demo</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-faq-section" aria-labelledby="faq-heading">
+      <div class="container contact-faq-layout">
+        <div>
+          <span class="contact-eyebrow">Pertanyaan umum</span>
+          <h2 id="faq-heading">Sebelum menghubungi kami</h2>
+          <p>Beberapa hal yang perlu diketahui saat menggunakan halaman kontak ini.</p>
+        </div>
+        <div class="contact-faq-list">
+          <details>
+            <summary>Apakah pesan langsung terkirim setelah formulir diisi?</summary>
+            <p>Belum. Formulir menyusun draf di aplikasi email Anda agar bisa diperiksa sebelum dikirim. Tidak ada data yang disimpan ke server.</p>
+          </details>
+          <details>
+            <summary>Apakah Bandung adalah alamat kantor HUNIVARA?</summary>
+            <p>Bukan. Peta Bandung hanya placeholder area demonstrasi. Ganti dengan alamat dan koordinat kantor yang benar sebelum publikasi.</p>
+          </details>
+          <details>
+            <summary>Bisakah saya meminta demo produk?</summary>
+            <p>Bisa. Pilih topik “Demo produk” di formulir dan ceritakan kebutuhan pengelolaan properti Anda.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> HUNIVARA · Sistem Manajemen Co-Living</div>
+    <div class="footer-links">
+      <a href="index.html#fitur">Fitur</a>
+      <a href="index.html#simulasi">Simulasi</a>
+      <a href="docs.html">Dokumentasi API</a>
+      <a href="contact.html" aria-current="page">Kontak</a>
+      <a href="login.html">Masuk</a>
+      <a href="register.html">Daftar</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/theme.js"></script>
+  <script>
+    (function () {
+      var navBar = document.getElementById('nav-bar');
+      var navToggle = document.getElementById('nav-toggle');
+      var message = document.getElementById('contact-message');
+      var form = document.getElementById('contact-form');
+      var draftLink = document.getElementById('draft-link');
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      window.addEventListener('scroll', function () {
+        navBar.classList.toggle('scrolled', window.scrollY > 30);
+      }, { passive: true });
+
+      navToggle.addEventListener('click', function () {
+        var open = navBar.classList.toggle('menu-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navToggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      });
+      navBar.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navBar.classList.remove('menu-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.setAttribute('aria-label', 'Buka menu');
+        });
+      });
+
+      message.addEventListener('input', function () {
+        document.getElementById('message-count').textContent = message.value.length;
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        var data = new FormData(form);
+        var subject = '[' + data.get('topic') + '] Pesan dari ' + data.get('name');
+        var body = [
+          'Nama: ' + data.get('name'),
+          'Email: ' + data.get('email'),
+          'Topik: ' + data.get('topic'),
+          '',
+          data.get('message')
+        ].join('\n');
+
+        draftLink.href = 'mailto:hello@example.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        draftLink.hidden = false;
+        document.getElementById('form-status').textContent = 'Draf pesan sudah siap. Periksa dan kirim melalui aplikasi email Anda.';
+      });
+    })();
+  </script>
+</body>
+</html>
