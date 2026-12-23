@@ -30,6 +30,11 @@ KOL.theme = (function () {
     var dark = current() === 'dark';
     root.style.colorScheme = dark ? 'dark' : 'light';
 
+    var favicon = document.querySelector('[data-theme-icon-light][data-theme-icon-dark]');
+    if (favicon) {
+      favicon.href = favicon.getAttribute(dark ? 'data-theme-icon-dark' : 'data-theme-icon-light');
+    }
+
     Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (btn) {
       btn.setAttribute('aria-checked', dark ? 'true' : 'false');
       btn.title = dark ? 'Ganti ke mode terang' : 'Ganti ke mode gelap';

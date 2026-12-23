@@ -16,7 +16,7 @@
 </script>
 <title>@yield('title', 'Dashboard') — {{ config('app.name') }}</title>
 <meta name="description" content="Panel manajemen co-living: properti, kamar, penyewa, booking, tagihan, dan laporan.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234F46E5'/%3E%3Cpath d='M6.5 11.5 12 6.5l5.5 5M8.5 10.5V18h7v-7.5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="{{ asset('assets/images/logo-light.png') }}" data-theme-icon-light="{{ asset('assets/images/logo-light.png') }}" data-theme-icon-dark="{{ asset('assets/images/logo-dark.png') }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">

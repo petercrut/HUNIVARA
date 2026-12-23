@@ -11,8 +11,8 @@
 @section('content')
     <header class="docs-topbar">
         <a class="brand" href="{{ route('home') }}">
-            <span class="brand-logo">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 11.5 12 6.5l5.5 5"/><path d="M8.5 10.5V18h7v-7.5"/></svg>
+            <span class="brand-logo brand-logo-image">
+                @include('partials.icon', ['name' => 'brand'])
             </span>
             HUNIVARA
         </a>

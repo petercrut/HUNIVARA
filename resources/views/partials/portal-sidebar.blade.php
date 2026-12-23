@@ -6,8 +6,8 @@
 
 <aside class="sidebar">
     <div class="sidebar-brand">
-        <a class="brand-logo" href="{{ route('portal.dashboard') }}" aria-label="HUNIVARA">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 11.5 12 6.5l5.5 5"/><path d="M8.5 10.5V18h7v-7.5"/></svg>
+        <a class="brand-logo brand-logo-image" href="{{ route('portal.dashboard') }}" aria-label="HUNIVARA">
+            @include('partials.icon', ['name' => 'brand'])
         </a>
         <div>
             <strong>HUNIVARA</strong>

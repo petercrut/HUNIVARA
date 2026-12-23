@@ -45,6 +45,14 @@ class LandingPageTest extends TestCase
             ->assertSee('Masuk di sini');
     }
 
+    public function test_landing_page_renders_both_theme_specific_brand_logos(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('assets/images/logo-light.png')
+            ->assertSee('assets/images/logo-dark.png');
+    }
+
     public function test_openapi_spec_is_served(): void
     {
         $this->get('/openapi.json')
